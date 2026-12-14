@@ -10,7 +10,7 @@ final class Launcher: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
         item.button?.title = "∿ Pulse"
         let m = NSMenu()
-        for (t,a) in [("Open campaign chat",#selector(openChat)),("Open Studio",#selector(openStudio)),("Quit Pulse Studio",#selector(quit))] {
+        for (t,a) in [("Open Pulse Studio",#selector(openChat)),("Campaigns and library",#selector(openStudio)),("Quit Pulse Studio",#selector(quit))] {
             let i = NSMenuItem(title:t, action:a, keyEquivalent:"");i.target = self;m.addItem(i)
         }
         item.menu = m

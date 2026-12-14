@@ -5,11 +5,11 @@ import {homedir} from 'node:os'
 import {join, resolve} from 'node:path'
 import {fileURLToPath} from 'node:url'
 
-const here = fileURLToPath(new URL('.', import.meta.url))
+const here = resolve(fileURLToPath(new URL('.', import.meta.url)))
 const worker = join(here, 'film_voice.py')
 const voices = new Set(['af_heart','am_michael','bf_emma','mac'])
 const version = 'pulse-voice-v1:kokoro-1.0-fp16:samantha-166:pcm24k'
-const setup = 'Kokoro is unavailable. Run Speech setup beside Pulse Studio or select the macOS voice.'
+const setup = 'Kokoro is unavailable. Run Setup on another Mac.command beside Pulse Studio or select the macOS voice.'
 
 // Resolve all matches against the original line. Never feed a replacement
 // back through the dictionary or change the displayed text and captions.

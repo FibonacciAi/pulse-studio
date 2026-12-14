@@ -9,7 +9,7 @@ s="$b/Resources/studio"
 mkdir -p "$b/MacOS" "$s"
 cp Info.plist "$b/"
 cp Pulse.icns "$b/Resources/"
-cp README.md 'Setup on another Mac.command' dist/
+cp README.md FILMS.md 'Setup on another Mac.command' dist/
 swiftc launcher.swift -o "$b/MacOS/Pulse"
 git archive HEAD studio | tar -x -C "$b/Resources"
 cp "$(command -v node)" "$s/bin/node"
