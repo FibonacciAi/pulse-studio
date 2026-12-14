@@ -79,3 +79,9 @@ dialog{background:#191b21;border:1px solid #42434a;box-shadow:0 20px 70px #0009}
 @media(max-width:900px){header nav{gap:15px;margin:0}header small{display:none}#choices{gap:12px}#choices button{padding:0 14px 17px}#choices svg{height:105px}#choices b{font-size:21px}}
 @media(max-width:780px){#home{padding:0 18px 55px}header{gap:9px;padding:11px 16px}header .brand{font-size:18px}header button{font-size:12px}header nav{width:100%;order:5;margin:0;gap:26px;padding-top:5px}#goHome:after{bottom:-11px}.welcome{margin:29px 0 19px}.welcome a{display:none}.welcome h1{font-size:34px}#choices{grid-template-columns:1fr}#choices button{padding:13px 14px 14px 112px;min-height:92px}#choices svg{width:142px;height:84px;position:absolute;left:-18px;top:0;margin:0}#choices span{font-size:13px}#choices b{font-size:20px}.recHead{margin:28px 0 15px}.recHead h2{font-size:19px}#search{width:145px}#recent{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}#recent b{font-size:14px}main{display:flex;gap:10px;padding:14px}main>*{min-width:0}#inspector{overflow:visible}#inspector .monitor{margin-top:0}#modes button{padding:7px 3px;min-width:83px}#modes button b{font-size:13px}#preview .art{min-height:155px}#inspector #dict:not([open]){padding:9px 0}.scene{padding:10px}.toolbar button{padding:8px;font-size:13px}.scene .heading{min-width:100px}.scene #speed{width:85px}.sceneTop h2{letter-spacing:0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.toolbar{flex-wrap:wrap}
+.guide{display:flex;align-items:center;gap:12px;overflow-wrap:anywhere;margin-top:16px}
+.guide span{flex:1}
+#contents details pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:210px;overflow:auto}
+#contents p{overflow-wrap:anywhere}
+@media(max-width:600px){.toolbar #mode{width:100%}.toolbar span{display:none}.toolbar{gap:6px}}

@@ -88,6 +88,7 @@ function paint(){
  }else{
   const art=el('div',null,{className:'art'})
   art.append(el('small',p.mode.toUpperCase()+'   /   SCENE '+String(focus+1).padStart(2,'0')),el('strong',line.heading||p.title),el('div',line.visual==='factors'?'3 + 125 = 128':line.detail.replaceAll('|','    ·    '),{className:'metric'}))
+  if(/^#[0-9a-f]{6}$/i.test(p.brandAccent))for(const n of art.querySelectorAll('small,.metric'))n.style.color=p.brandAccent
   box.append(art)
   links.append(el('small','Storyboard · Render to preview the animation and audio'))
  }
@@ -149,7 +150,7 @@ function library(){
 }
 const fields=['title','voice','speed','aspect','music','date','source','notes','checked']
 function load(r){
- row=r;dirty=false;focus=0
+ row=r;dirty=false;focus=0;brandLabel()
  $('home').hidden=true;document.querySelector('main').hidden=false;$('notice').hidden=false
  const p=row.p,demo=p.mode==='demo',news=p.mode==='news'
  for(const k of fields){const n=$(k);if(n.type==='checkbox')n.checked=p[k];else n.value=p[k]}
@@ -199,7 +200,7 @@ function pair(k='',v=''){
  g.oninput=()=>{dictDirty=true};$('pairs').append(g)
 }
 function dialog(title,body,fn){
- $('dialogTitle').textContent=title;$('contents').replaceChildren(...body)
+ $('confirm').textContent='Use script';$('dialogTitle').textContent=title;$('contents').replaceChildren(...body)
  $('confirm').hidden=!fn;$('confirm').onclick=()=>{if(fn()!==false)$('dialog').close()}
  $('dialog').showModal()
 }
@@ -305,4 +306,63 @@ function showDelivery(){
   panel.append(group(a,el('small',c.width+' × '+c.height,{className:'grow'}),el('a','ZIP ↓',{href:c.download,download:c.channel+'.zip'})))
  }
  links.append(panel)
+}
+function brandLabel(){
+ const ids=row.p.brandIds||[]
+ $('brands').textContent='Brand guides'+(ids.length?' · '+ids.length:'')
+}
+$('brands').onclick=async()=>{
+ const list=el('div'),feedback=el('p','',{role:'status'}),input=el('input',null,{type:'file',multiple:true,accept:'.txt,.md,.json,.docx,.pdf',ariaLabel:'Add brand guides'})
+ const selected=new Set(row.p.brandIds||[])
+ const catalog=new Map((state.brands||[]).map(b=>[b.id,b]))
+ function draw(){
+  list.replaceChildren()
+  for(const b of catalog.values()){
+   const box=el('input',null,{type:'checkbox',checked:selected.has(b.id)})
+   box.onchange=()=>{
+    if(box.checked&&selected.size>=8){box.checked=false;feedback.textContent='Choose up to eight guides.';return}
+    if(box.checked)selected.add(b.id);else selected.delete(b.id)
+    feedback.textContent='';draw()
+   }
+   const label=el('label',null,{className:'guide'})
+   label.append(box,el('span',b.name),el('small',b.accent||'Text'))
+   const details=el('details'),summary=el('summary','Read guide')
+   details.append(summary)
+   details.ontoggle=async()=>{
+    if(!details.open||details.children.length>1)return
+    const body=el('pre','Loading…');details.append(body)
+    try{body.textContent=(await call('?brand='+encodeURIComponent(b.id))).text}catch(e){body.textContent=e.message}
+   }
+   list.append(label,details)
+  }
+  const names=[...selected].map(id=>catalog.get(id)?.name).filter(Boolean)
+  list.prepend(el('p',names.length?'Selected in order · '+names.join(' → '):'No guides selected.'))
+ }
+ draw()
+ dialog('Brand guides',[el('p','Add files to your local library, then choose up to eight for this film. The first color code in selection order sets the accent. Local drafts and connected agents can use the guide text.'),input,el('small','PDF with text, DOCX, Markdown, TXT or JSON · 5 MB per file'),feedback,list],()=>{
+  row.p.brandIds=[...selected]
+  row.p.brandAccent=row.p.brandIds.map(id=>catalog.get(id)?.accent).find(Boolean)||''
+  brandLabel();changed(false)
+ })
+ $('confirm').textContent='Use selection'
+ input.onchange=async()=>{
+  const errors=[]
+  const files=[...input.files]
+  input.disabled=$('confirm').disabled=$('close').disabled=true
+  $('dialog').oncancel=e=>e.preventDefault()
+  try{
+   for(const f of files){
+    feedback.textContent='Adding '+f.name+'…'
+    try{
+     if(f.size>5242880)throw Error('Maximum size is 5 MB.')
+     const data=await new Promise((ok,fail)=>{const reader=new FileReader();reader.onload=()=>ok(reader.result.split(',')[1]);reader.onerror=()=>fail(Error('Cannot read file.'));reader.readAsDataURL(f)})
+     const {brand}=await call('brand',{name:f.name,data})
+     catalog.set(brand.id,brand)
+     if(selected.size<8)selected.add(brand.id);else errors.push('Added to library only · '+f.name)
+    }catch(e){errors.push(f.name+' — '+e.message)}
+   }
+   state.brands=[...catalog.values()];draw()
+   feedback.textContent=errors.join(' · ')||'Saved on this Mac. Choose Use selection to attach.'
+  }finally{input.value='';input.disabled=$('confirm').disabled=$('close').disabled=false;$('dialog').oncancel=null}
+ }
 }

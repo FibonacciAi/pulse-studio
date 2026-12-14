@@ -220,7 +220,7 @@ def render(out,job,timeline,tmp):
     short = fmt=='shorts'
     mode = job['mode']
     demo = mode=='demo'
-    accent = {'demo':CORAL,'news':GOLD,'explainer':MINT}[mode]
+    accent = job.get('brandAccent') or {'demo':CORAL,'news':GOLD,'explainer':MINT}[mode]
     x = 56 if short else int(w*.058)
     safe = w-2*x-(L.UI_RIGHT_PORTRAIT if short else 0)
     cx = x+safe/2
