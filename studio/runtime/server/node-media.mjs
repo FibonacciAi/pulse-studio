@@ -1,0 +1,4 @@
+import { mkdir,writeFile,readFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import { hash } from './core.mjs';
+export class LocalMediaStore {constructor(root){this.root=root;}async put(owner,id,bytes,mime){const folder=resolve(this.root,await hash(owner));await mkdir(folder,{recursive:true,mode:0o700});await writeFile(resolve(folder,id),bytes,{mode:0o600});await writeFile(resolve(folder,id+'.mime'),mime,{mode:0o600});}async get(owner,id){const ownerHash=await hash(owner),path=resolve(this.root,ownerHash,id);try{return {body:await readFile(path),httpMetadata:{contentType:await readFile(path+'.mime','utf8')}};}catch{try{const refs=JSON.parse(await readFile(resolve(this.root,'private-refs.json'),'utf8')),ref=refs[ownerHash+'/'+id];if(ref&&ref.file.startsWith(ref.source_root+'/'))return {body:await readFile(ref.file),httpMetadata:{contentType:ref.mime}};}catch{}return null;}}}

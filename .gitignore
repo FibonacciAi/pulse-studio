@@ -1,0 +1,8 @@
+dist/
+.DS_Store
+node_modules/
+packages/
+__pycache__/
+*.sqlite*
+.env*
+*.zip

@@ -1,0 +1,13 @@
+const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+export function sourceReply(edition,sources,channel){return edition?.source_replies?.[channel]||sources.map(s=>s.url).join('\n');}
+export function libraryEvidence(edition,state,channel){
+ if(!edition)return '';
+ const sources=(edition.source_ids||[]).map(id=>state.sources.find(s=>s.id===id)).filter(Boolean);
+ const safe=sources.filter(s=>{try{const u=new URL(s.url);return u.protocol==='https:'&&!u.username&&!u.password;}catch{return false;}});
+ const reply=sourceReply(edition,safe,channel);
+ return `<hr class="divider"><h3>Sources for this edition</h3>${safe.map(s=>`<p><a href="${escape(s.url)}" target="_blank" rel="noopener">${escape(s.title)}</a><br><span class="micro">${escape(s.publisher)} · ${escape(s.event_date)} · ${s.status==='verified'?'Source verification recorded':'Saved source · reverify before new reporting'}</span></p>`).join('')||'<p class="muted">No sources linked.</p>'}${reply?`<details><summary>Separate source reply</summary><div class="channel-copy">${escape(reply)}</div><button class="quiet" data-act="copy-sources">Copy source reply</button></details>`:''}`;
+}
+
+export function savedChannelAssets(edition,channel){return (edition?.generated_assets||[]).filter(a=>a.kind==='video'?a.channel===channel:a.kind==='image'&&(!a.channel||a.channel===channel)).sort((a,b)=>(a.position??99)-(b.position??99));}
+export function channelReadiness(edition,channel){const assets=savedChannelAssets(edition,channel);return assets.some(a=>a.kind==='video')?'Video saved · review pending':['tiktok','youtube'].includes(channel)?'Video production pending':assets.some(a=>a.kind==='image')?`${assets.filter(a=>a.kind==='image').length} finished cards + copy`:'Copy saved · media pending';}
+export function deliveryOverview(edition,project,channel='x'){if(!edition)return '';return `<section class="panel delivery-overview"><div><span class="eyebrow">YOUR REVIEW DESK</span><h2>${escape(edition.title)}</h2><p>Review the finished post here. Your agent handles assembly and the upload after you approve the exact destination.</p></div><div class="delivery-progress">${(project?.channels||[]).map(ch=>`<div><strong>${escape(ch==='x'?'X':ch==='tiktok'?'TikTok':ch==='youtube'?'YouTube':ch)}</strong><span>${escape(channelReadiness(edition,ch))}</span></div>`).join('')}</div><div class="actions"><button data-act="delivery">Review ${escape(channel==='x'?'X':channel==='tiktok'?'TikTok':channel==='youtube'?'YouTube':channel)} post</button></div><p class="micro">Nothing is published. Existing schedules stay unchanged.</p></section>`;}

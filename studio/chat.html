@@ -1,0 +1,30 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><link rel="icon" href="/favicon.svg"><title>Pulse Studio · Campaign chat</title><link rel=stylesheet href=/chat.css>
+<header><a class=logo href="/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" class="ps-mark" aria-hidden="true">
+<defs>
+<linearGradient id="case" x2="0" y2="1"><stop stop-color="#ffae52"/><stop offset=".1" stop-color="#ff923b"/><stop offset=".9" stop-color="#ff8123"/><stop offset="1" stop-color="#c7500c"/></linearGradient>
+<linearGradient id="glass" x2=".65" y2=".9"><stop stop-color="#493d36"/><stop offset="1" stop-color="#191310"/></linearGradient>
+</defs>
+<path d="M43 18L64 42 85 18" fill="none" stroke="#574b43" stroke-width="5"/>
+<path d="M42 18L63 42 84 18" fill="none" stroke="#eee2ce" stroke-width="1.5"/>
+<g fill="#ffc31a" stroke="#bd6c09" stroke-width="1.5"><circle cx="43" cy="18" r="4.5"/><circle cx="85" cy="18" r="4.5"/></g>
+<rect x="4" y="35" width="120" height="75" rx="10" fill="url(#case)" stroke="#9b4211" stroke-width="2"/>
+<rect x="10" y="42" width="91" height="59" rx="5" fill="url(#glass)" stroke="#2b1e16" stroke-width="2"/>
+<path class="trace" d="M18 73H36L43 60 53 88 65 53 73 73H93" stroke="#ffcc39" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="5"/>
+<g fill="#fff1d9" stroke="#cd7131"><circle cx="112" cy="51" r="8"/><circle cx="112" cy="71" r="8"/></g>
+<path d="M112 46v10m-4 13 8 4m-10 12h12m-12 6h12m-12 6h12" stroke="#2e211b" stroke-width="3" stroke-linecap="round"/>
+</svg>
+<span class="ps-type">Pulse<span>Studio</span></span></a><div class=row><small>Local workspace</small><a href="/studio">Open Studio ↗</a></div></header>
+<div class=layout>
+<aside><button id=new>＋ New campaign</button><h3>Campaigns</h3><nav id=history></nav><h3>AI Signal</h3><button id=discover>◎ Discover stories</button><div id=library></div><a href="/studio?view=editions">Media library ↗</a><button id=sync>Refresh archive</button></aside>
+<main><section id=welcome><div class=tag>Pulse Studio &nbsp; / &nbsp; Production</div><h1>What are we making?</h1><p>Describe a campaign, paste a public source, or start with a film from AI Signal.</p></section>
+<section id=work></section>
+<form id=composer>
+<div class=row><input id=brand maxlength=65 aria-label="Campaign brand" placeholder="Brand or project" value="Studio"><select id=action aria-label="Action"><option value=start>Create campaign</option></select></div>
+<textarea id=message maxlength=2300 rows=4 required placeholder="Turn this into a short launch film for independent bookstores. Keep it warm and invite readers to the Saturday event."></textarea>
+<div class=row><label id=auto><input id=render type=checkbox checked> Render three videos</label><button class=primary id=send>Run →</button></div></form>
+<div class=hint id=hint></div>
+<div id=notice role=status></div>
+<details id=help><summary>What happens when I run this?</summary><p>Chat uses local Qwen3. A supported HTTPS link opens in a clean, read-only browser. Only the first link is used. You can paste source text for other sites. Feed results are leads and still need verification. AI Signal archive material is historical.</p><p>The renderer uses local speech, or an instrumental track if voice is unavailable. The Studio checks encoded media and saves it with the draft. Review claims, timing, audio and account names before preparing handoffs. No uploads, purchases or scheduled jobs.</p><p id=domains></p></details>
+</main>
+<section id=right><div id=result></div><h3>Tool activity</h3><div id=events></div></section>
+</div><script src=/chat.js></script></html>

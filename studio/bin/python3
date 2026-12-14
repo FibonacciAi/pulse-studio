@@ -1,0 +1,3 @@
+#!/bin/zsh
+cd "${0:A:h:h}"
+exec env PYTHONPATH="$PWD/packages" PYTHONNOUSERSITE=1 python3.12 -B "$@"

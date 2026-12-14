@@ -1,0 +1,12 @@
+export const CARD_SIZES = { x: [1080, 1350], youtube: [1080, 1920], tiktok: [1080, 1920], farcaster: [1080, 1080], zora: [1080, 1080], linkedin: [1080, 1350] };
+const escapeArt = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+function wrapWords(value, max) {
+  const tokens = value.split(/\s+/).flatMap(word => word.match(new RegExp(`.{1,${max}}`, 'g')) || []), rows = []; let row = '';
+  for (const word of tokens) { if ((row + ' ' + word).trim().length > max && row) { rows.push(row); row = word; } else row = (row + ' ' + word).trim(); }
+  if (row) rows.push(row); return rows;
+}
+export function cardSVG(card, ch, i, count) {
+  const [w, h] = CARD_SIZES[ch], [accent, shade] = ({ orange: ['#ff815c', '#441e38'], violet: ['#b5a2ff', '#272362'], mint: ['#94edcd', '#133a3d'] })[card.accent] || ['#ff815c', '#441e38'];
+  const heads = wrapWords(card.heading, 19), bodies = wrapWords(card.body, 30), y = h * .26, scale = Math.min(1, (h - 205 - y) / (heads.length * 96 + 70 + bodies.length * 55));
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#14192c"/><stop offset="1" stop-color="${shade}"/></linearGradient><radialGradient id="glow"><stop stop-color="${accent}" stop-opacity=".26"/><stop offset="1" stop-color="${accent}" stop-opacity="0"/></radialGradient></defs><rect width="${w}" height="${h}" fill="url(#bg)"/><circle cx="900" cy="270" r="520" fill="url(#glow)"/><path d="M740 130h180v180M740 225h90" fill="none" stroke="${accent}" stroke-width="10" opacity=".6"/><text x="76" y="128" fill="${accent}" font-family="sans-serif" font-size="26" letter-spacing="5">FIELD NOTES / ${String(i + 1).padStart(2, '0')}</text>${heads.map((row, n) => `<text x="76" y="${y + n * 96 * scale}" fill="#fbfcff" font-family="sans-serif" font-weight="700" font-size="${86 * scale}">${escapeArt(row)}</text>`).join('')}${bodies.map((row, n) => `<text x="76" y="${y + heads.length * 96 * scale + 70 * scale + n * 55 * scale}" fill="#d6dcea" font-family="sans-serif" font-size="${43 * scale}">${escapeArt(row)}</text>`).join('')}<path d="M76 ${h - 155}H${w - 76}" stroke="${accent}" stroke-opacity=".35"/><circle cx="89" cy="${h - 93}" r="13" fill="${accent}"/><text x="125" y="${h - 84}" fill="#bfc8de" font-family="sans-serif" font-size="25">${i + 1} / ${count}</text></svg>`;
+}

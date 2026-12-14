@@ -1,0 +1,96 @@
+[
+  {
+    "name": "OpenAI",
+    "url": "https://openai.com/news/rss.xml"
+  },
+  {
+    "name": "Google DeepMind",
+    "url": "https://deepmind.google/blog/rss.xml"
+  },
+  {
+    "name": "Google AI",
+    "url": "https://blog.google/technology/ai/rss/"
+  },
+  {
+    "name": "Hugging Face",
+    "url": "https://huggingface.co/blog/feed.xml"
+  },
+  {
+    "name": "ElevenLabs",
+    "url": "https://elevenlabs.io/blog/rss/"
+  },
+  {
+    "name": "Microsoft Research",
+    "url": "https://www.microsoft.com/en-us/research/feed/"
+  },
+  {
+    "name": "llama.cpp releases",
+    "url": "https://github.com/ggml-org/llama.cpp/releases.atom"
+  },
+  {
+    "name": "Anthropic",
+    "discovery_page": "https://www.anthropic.com/news"
+  },
+  {
+    "name": "Mistral",
+    "discovery_page": "https://mistral.ai/news"
+  },
+  {
+    "name": "xAI",
+    "discovery_page": "https://x.ai/news"
+  },
+  {
+    "name": "OpenAI API",
+    "discovery_page": "https://developers.openai.com/api/docs/changelog"
+  },
+  {
+    "name": "arXiv AI and learning",
+    "discovery_page": "https://arxiv.org/list/cs.AI/recent",
+    "scope": "Primary papers; category is discovery only, open exact paper and project/code, verify new submission versus revision."
+  },
+  {
+    "name": "arXiv robotics",
+    "discovery_page": "https://arxiv.org/list/cs.RO/recent",
+    "scope": "Embodiment, control and world models; primary papers need methods and limitations review."
+  },
+  {
+    "name": "NVIDIA Technical Blog",
+    "discovery_page": "https://developer.nvidia.com/blog/",
+    "scope": "Systems, chips, efficiency, simulation and scientific computing; vendor-reported results remain attributed."
+  },
+  {
+    "name": "NIST CAISSI",
+    "discovery_page": "https://www.nist.gov/caissi",
+    "scope": "Evaluation, measurement, security, standards and capability research; no policy or event claim without exact dated source."
+  },
+  {
+    "name": "Google Research",
+    "discovery_page": "https://research.google/blog/",
+    "scope": "Mathematics, algorithms, quantum, systems and science. A new blog about an old paper is not a new paper release."
+  },
+  {
+    "name": "arXiv mathematics",
+    "discovery_page": "https://arxiv.org/list/math/recent",
+    "scope": "Original mathematical preprints; submission and first announcement differ. Check theorem assumptions, prior work and review status; a claimed proof is not independent validation."
+  },
+  {
+    "name": "arXiv physics",
+    "discovery_page": "https://arxiv.org/list/physics/recent",
+    "scope": "Original physics papers across subfields; inspect actual experiment, simulation or theory and its limits."
+  },
+  {
+    "name": "arXiv quantitative biology",
+    "discovery_page": "https://arxiv.org/list/q-bio/recent",
+    "scope": "Biology and biomolecular research, including non-AI work. Research findings do not establish clinical efficacy."
+  },
+  {
+    "name": "arXiv electrical engineering and systems",
+    "discovery_page": "https://arxiv.org/list/eess/recent",
+    "scope": "Signal processing, systems, engineering and technology; verify actual measured conditions and availability."
+  },
+  {
+    "name": "NASA science and technology",
+    "discovery_page": "https://www.nasa.gov/news/recently-published/",
+    "scope": "Official science/technology discovery; open the exact dated release, linked original paper and public observation/data records. Publicity date differs from observation date."
+  }
+]
