@@ -1,10 +1,20 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Film studio · Pulse Studio</title><link rel="stylesheet" href="/films.css"><link rel="icon" href="/favicon.svg"><script type="module" src="/films.js"></script></head>
+<title>Pulse Studio</title><link rel="stylesheet" href="/films.css"><link rel="icon" href="/favicon.svg"><script type="module" src="/films.js"></script></head>
 <body>
-<header><a class="brand" href="/"><img src="/favicon.svg" alt="">Pulse <span>Studio</span></a><b>Film studio</b><div class="grow"></div><button id="connect">Connect an agent</button><a href="/">Back to Studio ↗</a></header>
+<header><a class="brand" href="/"><img src="/favicon.svg" alt="">Pulse<span>Studio</span></a><nav><a id="goHome" href="/">Films</a><a href="/studio">Campaigns</a><a href="/studio?view=editions">Library</a></nav><div class="grow"></div><small class="local">On this Mac</small><button id="connect">Connect an agent</button></header>
+<section id="home" hidden>
+<div class="welcome"><div><small>Production desk</small><h1>What are we making?</h1></div><a href="/studio">Open campaign chat ↗</a></div>
+<section id="choices">
+<button data-mode="demo"><svg viewBox="0 0 400 166" aria-hidden="true"><defs><linearGradient id="film" x2="1" y2="1"><stop stop-color="#ffd090"/><stop offset="1" stop-color="#f1552d"/></linearGradient></defs>
+<g transform="rotate(-9 200 80)" fill="none" stroke="#ffa77c" stroke-width="1.4"><rect x="106" y="24" width="170" height="106" rx="12" opacity=".3"/><rect x="117" y="33" width="170" height="106" rx="12" opacity=".55"/><rect x="128" y="42" width="170" height="106" rx="12" fill="#391e20"/><path d="M129 65H298"/><g fill="#ffba8f"><circle cx="141" cy="54" r="2"/><circle cx="150" cy="54" r="2"/><circle cx="159" cy="54" r="2"/></g><circle cx="210" cy="105" r="26" fill="url(#film)"/><path d="M204 94L220 105L204 116Z" fill="#371a14" stroke="none"/></g><path d="M268 83L278 140L289 121L310 118Z" fill="#fff6d6" stroke="#361c1b" stroke-width="3"/></svg><b>Demo</b><span>Record a local app and narrate the steps.</span></button>
+<button data-mode="explainer"><svg viewBox="0 0 400 166" aria-hidden="true" id="rings"><circle cx="200" cy="83" r="17" fill="#ceffe8"/></svg><b>Explainer</b><span>Turn a script into animated scenes.</span></button>
+<button data-mode="news"><svg viewBox="0 0 400 166" aria-hidden="true" id="globe"><g transform="translate(200 82) rotate(-23)" stroke="#bda4ff" fill="none" stroke-width="1.1"><circle r="70"/><ellipse rx="47" ry="70"/><ellipse rx="21" ry="70"/><ellipse rx="63" ry="70"/><ellipse rx="70" ry="21"/><ellipse rx="70" ry="47"/><ellipse rx="70" ry="63"/><path d="M-70 0H70M0 -70V70"/><ellipse rx="119" ry="23" stroke="#e5ddff" stroke-width="2"/><circle cx="99" cy="13" r="5" fill="#fff"/></g></svg><b>News</b><span>Build a sourced edition with AI Signal.</span></button>
+</section>
+<div class="recHead"><h2>Recent films</h2><input type="search" placeholder="Search films" aria-label="Search films" id="search"></div>
+<section id="recent"></section></section>
 <div id="notice" role="status" aria-live="polite">Opening your local studio…</div>
-<main>
+<main hidden>
 <aside>
 <h2>New film</h2>
 <div id="modes">
@@ -35,7 +45,7 @@
 <div class="row sceneTop"><h2 id="count">Scenes</h2><span class="grow"></span><button id="paste">Paste script</button><button id="add">＋ Scene</button></div>
 <div id="lines"></div><button id="append">＋ Add scene</button>
 </section>
-<section id="inspector" hidden>
+<section id="inspector" hidden><div class="row monitor"><h2>Preview</h2><span class="grow"></span><small id="frameType"></small></div>
 <div id="preview"></div><div id="exports" class="row"></div>
 <h2>Narration</h2><div class="row"><select id="voice" class="grow" aria-label="Narrator"><option value="af_heart">Kokoro · Heart</option><option value="am_michael">Kokoro · Michael</option><option value="bf_emma">Kokoro · Emma</option><option value="mac">macOS · Samantha</option></select><select id="speed" aria-label="Voice speed"></select></div>
 <small id="voices"></small>

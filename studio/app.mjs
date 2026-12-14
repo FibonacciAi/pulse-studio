@@ -26,11 +26,11 @@ const engine=await createEngine(ctx,stateRoot,archive)
 const files=new Set(['app.js','style.css','agents.js','desk.js','library.js','card-art.js','zip.js','favicon.svg','demo-preview.mp4','index.html','support.html','terms.html','privacy.html'])
 const mime={html:'text/html; charset=UTF-8',js:'text/javascript',css:'text/css',svg:'image/svg+xml',mp4:'video/mp4'}
 const assets=async path=>{
- const key=new Map([['/','chat.html'],['/studio','index.html'],['/support','support.html'],['/terms','terms.html'],['/privacy','privacy.html']]).get(path)||path.slice(1)
+ const key=new Map([['/','chat.html'],['/chat','chat.html'],['/studio','index.html'],['/support','support.html'],['/terms','terms.html'],['/privacy','privacy.html']]).get(path)||path.slice(1)
  const chat=['chat.html','chat.js','chat.css'].includes(key)
  if(!files.has(key)&&!chat)return respond({error:'Not found'},404)
  let data=await readFile(join(chat?'.':'runtime/public',key))
- if(key==='index.html')data=data.toString().replace('<a class="brand" href="/">','<a class="brand" href="/">').replace('YOUR PRODUCTION DESK','<a href="/">← Campaign chat</a>').replace('/download/pulse-studio.zip','https://github.com/FibonacciAi/pulse-studio/releases/latest/download/Pulse-Studio-Mac-arm64.zip')
+ if(key==='index.html')data=data.toString().replace('<a class="brand" href="/">','<a class="brand" href="/">').replace('YOUR PRODUCTION DESK','<a href="/chat">← Campaign chat</a>').replace('/download/pulse-studio.zip','https://github.com/FibonacciAi/pulse-studio/releases/latest/download/Pulse-Studio-Mac-arm64.zip')
  if(key==='index.html')data=data.toString().replace('<div class="header-actions">','<div class="header-actions"><a href="/films" class="button" target="_top">Film studio</a>')
  if(key==='chat.html')data=data.toString().replace('<aside>', '<aside><a href="/films" target="_top">Film studio ↗</a>')
  if(key==='app.js')data=data.toString().replace('projectId,editionId=new URLSearchParams', "projectId=new URLSearchParams(location.search).get('project')||undefined,editionId=new URLSearchParams")
@@ -38,6 +38,7 @@ const assets=async path=>{
 }
 const filmRequest=filmRoutes({stateRoot,ctx,origin})
 async function api(req){
+ if(req.method==='GET'&&req.url===origin+'/')return filmRequest(new Request(origin+'/films'))
  if(/^\/films(?:[.\/?]|$)/.test(new URL(req.url).pathname))return filmRequest(req)
  const u=new URL(req.url,origin),id=u.searchParams.get('id'),r=engine.get(id)
  if(u.pathname==='/local-health')return respond({version:'pulse-local-1'})

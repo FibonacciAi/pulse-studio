@@ -255,7 +255,7 @@ export function filmRoutes({stateRoot,ctx,origin}){
   }
   const ws=await ctx.store.read(ctx.owner)
   const archive=(ws.editions||[]).filter(e=>e.legacy_path&&e.script).slice(0,10).map(e=>({title:e.title,script:e.script,source:ws.sources.find(s=>e.source_ids?.includes(s.id))?.url||''}))
-  const projects=data.projects.map(({id,updated,p})=>({id,updated,title:p.title,mode:p.mode})).sort((a,b)=>b.updated-a.updated)
+  const projects=data.projects.map(({id,updated,p,output,videoKey})=>({id,updated,title:p.title,mode:p.mode,ready:!!output&&videoKey===snapshot(p,data.dictionary)})).sort((a,b)=>b.updated-a.updated)
   return json({archive,projects,dictionary:data.dictionary,revision:data.revision,voices:await voiceStatus()})
  }
 }

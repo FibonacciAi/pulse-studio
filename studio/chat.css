@@ -6,3 +6,10 @@
 .ps-mark{display:block;width:46px;height:46px;flex-shrink:0}@keyframes sweep{0%{stroke-dashoffset:152}45%,78%{stroke-dashoffset:0}100%{stroke-dashoffset:-152}}@media(prefers-reduced-motion:no-preference){.trace{stroke-dasharray:152;animation:sweep 3.4s ease-in-out infinite}}
 .logo,.brand{gap:9px}.logo .ps-type,.brand .ps-type{font:800 23px/1 Arial,sans-serif;letter-spacing:-1.4px;color:#fafafa}.ps-type span{color:#c0c7d3;font-weight:400;letter-spacing:-1px}
 @media(max-width:710px){.ps-mark{width:32px;height:32px}.logo .ps-type,.brand .ps-type{font-size:19px}}
+
+:root{--bg:#121316;--a:#ff955c;--muted:#afb0ba;--line:#33353d}
+body,.layout,main,aside,#right{background:#141519;color:#f7f6f3;font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif}
+aside,#right{background:#191b20;border-color:#32353c}#composer{background:#202228;border-color:#41434b;box-shadow:0 12px 26px #0002}
+button,input,textarea,select{background:#1c1e24;border-color:#393b42}
+#message{color:#f5f4f0;background:transparent}#message::placeholder{color:#a4a4af}
+button.primary,#new{background:#ff8953;color:#151515}

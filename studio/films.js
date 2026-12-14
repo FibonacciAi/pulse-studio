@@ -17,10 +17,10 @@ async function call(action,args={}){
 async function run(label,fn){
  if(working)return
  working=true;note(label+'…')
- document.querySelector('main').inert=true
+ document.querySelector('main').inert=true;$('home').inert=true
  const timer=setInterval(async()=>{try{const r=await call('?status');if(r.phase)note(r.phase+'…')}catch{}},1600)
  try{await fn()}catch(e){note(e.message,true)}
- finally{clearInterval(timer);working=false;document.querySelector('main').inert=false}
+ finally{clearInterval(timer);working=false;document.querySelector('main').inert=false;$('home').inert=false}
 }
 function blank(heading='',text='',visual='title',detail=''){return {heading,text,visual,detail}}
 const samples={
@@ -28,6 +28,48 @@ const samples={
  explainer:[blank('The abc conjecture','What makes the abc conjecture so hard?','title','3 + 125 = 128'),blank('Keep each prime once','Three is prime. A hundred and twenty-five is three fives. A hundred and twenty-eight is seven twos.','factors'),blank('Compare the sum and the radical','Two times three times five gives us thirty. The sum is more than four times that.','bars','Sum=128|Radical=30')],
  news:[blank('What happened'),blank('What the source shows'),blank('What is still unknown')]
 }
+function dashboard(){
+ const root=$('recent')
+ root.replaceChildren()
+ const filtered=state.projects.filter(r=>(r.title+' '+r.mode).toLowerCase().includes($('search').value.toLowerCase().trim()))
+ for(const r of filtered){
+  const tile=button('',()=>openFilm(r.id))
+  const frame=el('div',null,{className:'poster'})
+  const badge=el('small','Draft')
+  frame.append(el('div',r.mode,{className:'draft'}),badge)
+  if(r.ready){
+   const video=el('video',null,{muted:true,playsInline:true,preload:'metadata',tabIndex:-1})
+   video.onloadedmetadata=()=>{
+    badge.textContent=Math.floor(video.duration/60)+':'+String(Math.floor(video.duration%60)).padStart(2,'0')
+    video.currentTime=Math.min(2,video.duration/3)
+   }
+   video.onerror=()=>{video.remove();badge.textContent='Open draft'}
+   video.dataset.src=url+'?id='+r.id+'&media=video'
+   if('IntersectionObserver' in window){
+    const io=new IntersectionObserver(entries=>{if(entries[0]?.isIntersecting){video.src=video.dataset.src;io.disconnect()}})
+    io.observe(tile)
+   }else video.src=video.dataset.src
+   tile.onmouseenter=()=>{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)video.play().catch(()=>{})}
+   tile.onmouseleave=()=>{video.pause();if(Number.isFinite(video.duration))video.currentTime=Math.min(2,video.duration/3)}
+   frame.append(video)
+  }
+  tile.append(frame,el('b',r.title||'Untitled'),el('small',r.mode+'   /   '+new Date(r.updated).toLocaleDateString('en-US',{month:'short',day:'numeric'})))
+  root.append(tile)
+ }
+ if(!filtered.length)root.append(el('p',state.projects.length?'No matching films. Clear your search to see all drafts.':'Choose a format above to create your first film.'))
+}
+for(let i=0;i<24;i++){
+ const e=document.createElementNS('http://www.w3.org/2000/svg','ellipse')
+ for(const [k,v] of Object.entries({cx:200,cy:83,rx:81,ry:34,transform:'rotate('+(i*7.5)+' 200 83)',fill:'none',stroke:i%3?'#65f6cf':'#cdffe7',opacity:i%3?.55:.9}))e.setAttribute(k,v)
+ $('rings').append(e)
+}
+$('search').oninput=dashboard
+function home(){
+ $('home').hidden=false;document.querySelector('main').hidden=true
+ $('notice').hidden=true;dashboard()
+}
+
+
 function fresh(mode){
  const p={mode,title:{demo:'Priority inbox',explainer:'The abc conjecture',news:'New edition'}[mode],voice:state.voices.kokoro?'af_heart':'mac',speed:1,aspect:'wide',music:false,source:'',notes:'',date:'',checked:false,lines:structuredClone(samples[mode])}
  if(mode==='demo')p.demo={url:'sample',steps:[{scene:'Inbox',wait:3800},{scene:'Filter',click:'#priority',after:3800},{scene:'Resolve',click:'#resolve',after:3800}]}
@@ -36,6 +78,7 @@ function fresh(mode){
 function media(type){return url+'?id='+row.id+'&media='+type}
 function paint(){
  const p=row.p,line=p.lines[focus]||p.lines[0],box=$('preview'),links=$('exports')
+ $('frameType').textContent=({wide:'16 ∶ 9',portrait:'9 ∶ 16',square:'1 ∶ 1'})[p.aspect]
  box.replaceChildren();links.replaceChildren()
  if(row.ready||row.captured){
   const type=row.ready?'film':'capture'
@@ -107,6 +150,7 @@ function library(){
 const fields=['title','voice','speed','aspect','music','date','source','notes','checked']
 function load(r){
  row=r;dirty=false;focus=0
+ $('home').hidden=true;document.querySelector('main').hidden=false;$('notice').hidden=false
  const p=row.p,demo=p.mode==='demo',news=p.mode==='news'
  for(const k of fields){const n=$(k);if(n.type==='checkbox')n.checked=p[k];else n.value=p[k]}
  $('editor').hidden=$('inspector').hidden=false
@@ -123,7 +167,7 @@ function load(r){
  window.scrollTo(0,0)
 }
 function leave(){return !dirty||confirm('Leave without saving your edits?')}
-function openFilm(id){return run('Opening draft',async()=>load(await call('?id='+encodeURIComponent(id))))}
+function openFilm(id){$('notice').hidden=false;return run('Opening draft',async()=>load(await call('?id='+encodeURIComponent(id))))}
 async function persist(){
  if(dictDirty)throw Error('Apply your dictionary edits first.')
  if(row.p.demo)try{row.p.demo.steps=JSON.parse($('steps').value)}catch{throw Error('Recording steps must be a JSON array.')}
@@ -240,7 +284,7 @@ run('Loading studio',async()=>{
  state.archive.forEach((a,i)=>$('archive').add(new Option(a.title,i)))
  const id=new URLSearchParams(location.search).get('id')
  if(id){try{load(await call('?id='+encodeURIComponent(id)))}catch{fresh('explainer');note('Could not open that draft. Choose a saved film on the left.',true)}}
- else fresh('explainer')
+ else if(location.pathname==='/')home();else fresh('explainer')
 })
 
 function showDelivery(){

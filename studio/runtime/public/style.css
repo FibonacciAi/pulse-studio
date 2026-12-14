@@ -16,3 +16,7 @@
 .ps-mark{display:block;width:46px;height:46px;flex-shrink:0}@keyframes sweep{0%{stroke-dashoffset:152}45%,78%{stroke-dashoffset:0}100%{stroke-dashoffset:-152}}@media(prefers-reduced-motion:no-preference){.trace{stroke-dasharray:152;animation:sweep 3.4s ease-in-out infinite}}
 .logo,.brand{gap:9px}.logo .ps-type,.brand .ps-type{font:800 23px/1 Arial,sans-serif;letter-spacing:-1.4px;color:#fafafa}.ps-type span{color:#c0c7d3;font-weight:400;letter-spacing:-1px}
 @media(max-width:710px){.ps-mark{width:32px;height:32px}.logo .ps-type,.brand .ps-type{font-size:19px}}
+
+/* Pulse Studio desk */
+:root{--bg:#101114;--panel:#1a1c21;--panel2:#22252b;--line:#33353d;--ink:#f6f5f2;--muted:#afb0ba;--orange:#ff8953;--blue:#87dfca}
+body{background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif}aside{background:#15161a}nav button.active{background:#312520;color:#ffac83}input,select,textarea,.quiet{background:#202227;border-color:#373940}.panel{border-radius:15px;background:var(--panel)}.production iframe{border:1px solid var(--line)}.header-actions .button[href="/films"]{background:#29282b;color:#ffb088;border-color:#674433}
