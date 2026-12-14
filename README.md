@@ -32,3 +32,7 @@ cd dist
 For a local server check, run the built app's Contents/Resources/studio/boot with the --test flag. It binds port 48962 and uses a separate Pulse Local Checks folder. GET /local-health returns the runtime version.
 
 Third-party software retains its own licenses. The release includes Node's license and dependency notices in the app resources.
+
+## Film studio
+
+Open [Film studio](http://127.0.0.1:48961/films) while the app is running. [Modes, speech, agent configuration and delivery](FILMS.md).

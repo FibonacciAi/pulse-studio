@@ -1,3 +1,4 @@
+import {filmRoutes} from './film-api.mjs'
 import http from 'node:http'
 import {readFile,mkdir,stat} from 'node:fs/promises'
 import {join,resolve} from 'node:path'
@@ -30,10 +31,14 @@ const assets=async path=>{
  if(!files.has(key)&&!chat)return respond({error:'Not found'},404)
  let data=await readFile(join(chat?'.':'runtime/public',key))
  if(key==='index.html')data=data.toString().replace('<a class="brand" href="/">','<a class="brand" href="/">').replace('YOUR PRODUCTION DESK','<a href="/">← Campaign chat</a>').replace('/download/pulse-studio.zip','https://github.com/FibonacciAi/pulse-studio/releases/latest/download/Pulse-Studio-Mac-arm64.zip')
+ if(key==='index.html')data=data.toString().replace('<div class="header-actions">','<div class="header-actions"><a href="/films" class="button" target="_top">Film studio</a>')
+ if(key==='chat.html')data=data.toString().replace('<aside>', '<aside><a href="/films" target="_top">Film studio ↗</a>')
  if(key==='app.js')data=data.toString().replace('projectId,editionId=new URLSearchParams', "projectId=new URLSearchParams(location.search).get('project')||undefined,editionId=new URLSearchParams")
  return new Response(data,{headers:{'Content-Type':mime[key.split('.').pop()],'Content-Security-Policy':"default-src 'self';style-src 'self';img-src 'self' blob: data:;media-src 'self' blob:;object-src 'none';frame-ancestors 'none';base-uri 'none'"}})
 }
+const filmRequest=filmRoutes({stateRoot,ctx,origin})
 async function api(req){
+ if(/^\/films(?:[.\/?]|$)/.test(new URL(req.url).pathname))return filmRequest(req)
  const u=new URL(req.url,origin),id=u.searchParams.get('id'),r=engine.get(id)
  if(u.pathname==='/local-health')return respond({version:'pulse-local-1'})
  if(req.method==='POST'&&u.pathname==='/campaign'){

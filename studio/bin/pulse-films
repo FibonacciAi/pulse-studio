@@ -1,0 +1,5 @@
+#!/bin/zsh
+set -eu
+cd "${0:A:h:h}"
+if [[ -x ./bin/node ]]; then exec ./bin/node ./film-agent.mjs "$@"; fi
+exec node ./film-agent.mjs "$@"

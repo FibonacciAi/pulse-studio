@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Film studio · Pulse Studio</title><link rel="stylesheet" href="/films.css"><link rel="icon" href="/favicon.svg"><script type="module" src="/films.js"></script></head>
+<body>
+<header><a class="brand" href="/"><img src="/favicon.svg" alt="">Pulse <span>Studio</span></a><b>Film studio</b><div class="grow"></div><button id="connect">Connect an agent</button><a href="/">Back to Studio ↗</a></header>
+<div id="notice" role="status" aria-live="polite">Opening your local studio…</div>
+<main>
+<aside>
+<h2>New film</h2>
+<div id="modes">
+<button data-mode="demo"><b>▣ &nbsp; Demo</b><small>Record a local app</small></button>
+<button data-mode="explainer"><b>◈ &nbsp; Explainer</b><small>Animate a story</small></button>
+<button data-mode="news"><b>◎ &nbsp; News</b><small>Research an edition</small></button>
+</div>
+<h2>On this Mac</h2><div id="library"></div>
+</aside>
+<section id="editor" hidden>
+<div class="toolbar"><small id="mode"></small><span class="grow"></span><button id="save">Save draft</button><button id="render" class="primary">Render film</button></div>
+<input aria-label="Film title" id="title" maxlength="100" placeholder="Name your film">
+<section id="demo" hidden class="panel">
+<div class="row"><strong>Screen recording</strong><span class="grow"></span><button id="import">Import steps</button><input id="file" type="file" accept=".json" hidden><button id="record">Record demo</button></div>
+<label>Local URL or sample<input id="url"></label>
+<details><summary>Recording steps</summary><p>Use one scene label per line. Actions include click, hover, type, wait, press, show and scrollTop. Times are milliseconds. Use only test data.</p><textarea id="steps" rows="9" spellcheck="false"></textarea></details>
+<label id="consentLabel"><input type="checkbox" id="consent"> I’m recording a disposable local copy. These steps may change its data.</label>
+</section>
+<section id="research" class="panel">
+<div class="row" id="newsTools"><strong>AI Signal</strong><button id="discover">Discover stories</button><select id="archive" aria-label="Load historical edition"></select></div>
+<div id="feed"></div>
+<details id="brief"><summary id="briefTitle">Start with a brief</summary>
+<div class="row"><label class="grow">Source URL<input type="url" id="source" placeholder="https://…"></label><button id="read">Read source</button><label id="dateLabel">Event date<input id="date" type="date"></label></div>
+<label>Brief or verified source notes<textarea id="notes" maxlength="12000" rows="4"></textarea></label>
+<div class="row"><button id="draft">Draft with local Qwen</button><small>Uses Ollama on this Mac</small></div></details>
+<label id="checkLabel"><input type="checkbox" id="checked"> I checked the source, date, claims and caveats against the script.</label>
+</section>
+<div class="row sceneTop"><h2 id="count">Scenes</h2><span class="grow"></span><button id="paste">Paste script</button><button id="add">＋ Scene</button></div>
+<div id="lines"></div><button id="append">＋ Add scene</button>
+</section>
+<section id="inspector" hidden>
+<div id="preview"></div><div id="exports" class="row"></div>
+<h2>Narration</h2><div class="row"><select id="voice" class="grow" aria-label="Narrator"><option value="af_heart">Kokoro · Heart</option><option value="am_michael">Kokoro · Michael</option><option value="bf_emma">Kokoro · Emma</option><option value="mac">macOS · Samantha</option></select><select id="speed" aria-label="Voice speed"></select></div>
+<small id="voices"></small>
+<details id="dict" open><summary>Pronunciation dictionary</summary>
+<p>Spoken only. Captions stay as written. Matches are case-sensitive across all films.</p>
+<div class="row"><small class="grow">Written</small><small class="grow">Pronounced</small></div>
+<div id="pairs"></div><div class="row"><button id="pair">＋ Word</button><button id="apply">Apply dictionary</button></div></details>
+<h2>Output</h2><select id="aspect" aria-label="Frame"><option value="wide">Landscape · 16:9</option><option value="portrait">Portrait · 9:16</option><option value="square">Square · 1:1</option></select>
+<label><input id="music" type="checkbox"> Background music</label>
+<p>Local MP4, subtitles and technical report. Nothing is posted or scheduled.</p>
+</section>
+</main>
+<dialog id="dialog"><h2 id="dialogTitle"></h2><div id="contents"></div><div class="row"><button id="close">Close</button><button id="confirm" class="primary">Use script</button></div></dialog>
+</body></html>
